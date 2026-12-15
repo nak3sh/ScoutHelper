@@ -14,8 +14,6 @@ class App(ctk.CTk):
 
         self.options = ['Kohte', 'SKohte', 'Jurtelang', 'Jurtekurz', 'Großjurte', 'Gigajurte', 'HochkohteGroß', 'Hochkohteklein']
         self.init_sq()
-        self.clear_whole_db()
-        self.init_sq()
         self.insert_essential_data()
         self.createGUI()
 
@@ -64,7 +62,7 @@ class App(ctk.CTk):
 
 
     def init_sq(self):
-        self.conn = sqlite3.connect("material.db")
+        self.conn = sqlite3.connect(":memory:")
         self.cursor = self.conn.cursor()
 
         self.cursor.execute(''' CREATE TABLE IF NOT EXISTS Kohte (mat TEXT, anzahl INTEGER)''')
@@ -148,13 +146,6 @@ class App(ctk.CTk):
         self.cursor.execute(text)
         self.conn.commit()
 
-
-    def clear_whole_db(self):
-        self.cursor.execute("SELECT name FROM sqlite_master WHERE type='table';")
-        tables = self.cursor.fetchall()
-        for table in tables:
-            self.cursor.execute(f'DROP TABLE IF EXISTS {table[0]}')
-        self.conn.commit()
 
     def add_to_total(self):
         obj = self.optionmenu.get()

@@ -1,3 +1,6 @@
 dist/
 build/
 material.db
+
+.venv/
+__pycache__/
